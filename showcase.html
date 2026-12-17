@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Showcase | Yurida Zani</title>
+<meta name="description" content="Work files by Yurida Zani that you can open right on the page: an Excel practice workbook and more, updated as I learn.">
+<meta name="theme-color" content="#E2D5F1">
+<link rel="canonical" href="https://yurida-zani.vercel.app/showcase.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Showcase | Yurida Zani"><meta property="og:description" content="Work files you can open right on the page, updated as I learn."><meta property="og:url" content="https://yurida-zani.vercel.app/showcase.html"><meta property="og:image" content="https://yurida-zani.vercel.app/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E2D5F1'/%3E%3Ctext x='32' y='46' font-family='Georgia' font-weight='700' font-size='38' text-anchor='middle' fill='%231B0F22'%3EYZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap"><div class="bar"><a href="index.html">Yurida Zani</a>
+<nav aria-label="Main navigation"><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="showcase.html">Showcase</a><a href="writing.html">Writing</a><a href="index.html#contact">Contact</a></nav></div></div>
+<main>
+<header class="hero"><div class="wrap">
+  <a class="back" href="index.html">Back to home</a>
+  <h1 class="d-title">Showcase</h1>
+  <p class="d-sum">Files you can open right here, like the Excel workbook where I practice formulas. They are view-only, and I keep adding to them as I learn.</p>
+  <div class="hero-stk"><span class="stk burst" style="--r:8deg">Still learning</span></div>
+</div></header>
+<div class="wrap"><div class="sc-list" id="items"></div></div>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Say hi.</h2>
+    <div class="row"><a class="mail" href="mailto:yuridazani.personal@gmail.com">yuridazani.personal@gmail.com</a></div>
+    <footer class="foot">
+      <div><h3>Socials</h3><ul>
+        <li><a href="https://linkedin.com/in/yuridazani">LinkedIn</a></li>
+        <li><a href="https://github.com/yuridazani">GitHub</a></li>
+        <li><a href="https://medium.com/@yuridzn">Medium</a></li>
+        <li><a href="https://instagram.com/saturdayyuri">Instagram</a></li>
+      </ul></div>
+      <div><h3>Based in</h3><p>Pandaan, East Java, Indonesia</p></div>
+      <div><p>&copy; 2026 Yurida Zani. All Rights Reserved.</p><p><a href="fun.html">Off duty</a></p><p><a href="learning.html">Learning log</a></p></div>
+    </footer>
+  </div>
+</section>
+<script src="showcase.js"></script>
+<script>
+(function(){
+  var items=window.SHOWCASE||[],list=document.getElementById('items');
+  var LAB={excel:'Excel',word:'Word',powerpoint:'PowerPoint',pdf:'PDF',image:'Image',link:'Link'};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+  function ok(u){try{var h=new URL(u,location.href);if(h.origin===location.origin)return true;return h.protocol==='https:'&&/(^|\.)(onedrive\.live\.com|1drv\.ms|sharepoint\.com|officeapps\.live\.com|drive\.google\.com)$/.test(h.hostname);}catch(e){return false;}}
+  if(!items.length)list.appendChild(el('p','fine','Nothing here yet.'));
+  items.forEach(function(it,i){
+    var c=el('article','sc'),tg=el('span','stk round',LAB[it.kind]||'File');tg.style.setProperty('--r',i%2?'6deg':'-7deg');c.appendChild(tg);
+    c.appendChild(el('h2','',it.title||''));
+    if(it.note)c.appendChild(el('p','',it.note));
+    if(it.updated)c.appendChild(el('p','meta2','Updated: '+it.updated));
+    if(it.topics&&it.topics.length){var ul=el('ul','chips');it.topics.forEach(function(t){ul.appendChild(el('li','',t));});c.appendChild(ul);}
+    var acts=el('div','acts'),src=it.embed||it.file,fine=null;
+    if(it.kind==='image'&&it.file&&ok(it.file)){var im=el('img','shot');im.src=it.file;im.alt=it.title||'';im.loading='lazy';im.onerror=function(){im.remove();};c.appendChild(im);}
+    else if(src&&ok(src)){
+      var b=el('button','btn solid','Load the preview');b.type='button';
+      fine=el('p','fine','The preview loads from the file host (for example Microsoft OneDrive), which may set its own cookies.');
+      b.onclick=function(){var f=document.createElement('iframe');f.src=src;f.title=it.title||'Preview';f.loading='lazy';f.allowFullscreen=true;b.remove();fine.remove();c.appendChild(f);};
+      acts.appendChild(b);
+    }else if(it.kind!=='link')fine=el('p','fine','The live preview is coming soon.');
+    if(it.view&&ok(it.view)){var a=el('a','btn','Open in a new tab');a.href=it.view;a.target='_blank';a.rel='noopener';acts.appendChild(a);}
+    if(acts.children.length)c.appendChild(acts);
+    if(fine)c.appendChild(fine);
+    list.appendChild(c);
+  });
+})();
+</script>
+<script src="site.js" defer></script>
+<script src="fx.js" defer></script>
+</body>
+</html>
