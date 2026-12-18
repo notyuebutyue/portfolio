@@ -45,9 +45,9 @@
 <script>
 (function(){
   var items=window.SHOWCASE||[],list=document.getElementById('items');
-  var LAB={excel:'Excel',word:'Word',powerpoint:'PowerPoint',pdf:'PDF',image:'Image',link:'Link'};
+  var LAB={excel:'Excel',sheet:'Sheets',word:'Word',powerpoint:'PowerPoint',pdf:'PDF',image:'Image',link:'Link'};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
-  function ok(u){try{var h=new URL(u,location.href);if(h.origin===location.origin)return true;return h.protocol==='https:'&&/(^|\.)(onedrive\.live\.com|1drv\.ms|sharepoint\.com|officeapps\.live\.com|drive\.google\.com)$/.test(h.hostname);}catch(e){return false;}}
+  function ok(u){try{var h=new URL(u,location.href);if(h.origin===location.origin)return true;return h.protocol==='https:'&&/(^|\.)(onedrive\.live\.com|1drv\.ms|sharepoint\.com|officeapps\.live\.com|drive\.google\.com|docs\.google\.com)$/.test(h.hostname);}catch(e){return false;}}
   if(!items.length)list.appendChild(el('p','fine','Nothing here yet.'));
   items.forEach(function(it,i){
     var c=el('article','sc'),tg=el('span','stk round',LAB[it.kind]||'File');tg.style.setProperty('--r',i%2?'6deg':'-7deg');c.appendChild(tg);
