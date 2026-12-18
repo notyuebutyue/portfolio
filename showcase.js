@@ -56,7 +56,7 @@ window.SHOWCASE = [
       "INDEX / MATCH and VLOOKUP",
       "Values-only final list ready to import"
     ],
-    embed: "",
+    embed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSSaJV54cWB-xZGmyPn7enCQuP8cMQyhkYFt-JzAVOfHuqOOy9P-o_GK6tmpqaLLfBjJgeifeo-r3-Q/pubhtml?widget=true&amp;headers=false",
     view: ""
   },
   {
@@ -71,7 +71,7 @@ window.SHOWCASE = [
       "Discount and margin formulas",
       "Dropdowns and input validation"
     ],
-    embed: "",
+    embed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQjLtUGsomyYbgFIYPrKVBBHH3Ww6Ykoeqw1RAdUUZNWReodKFp8kLQwUwuVvDAkOioolOLefKq3H/pubhtml?widget=true&amp;headers=false",
     view: ""
   },
   {
