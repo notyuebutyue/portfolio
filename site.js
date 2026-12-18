@@ -12,7 +12,12 @@ window.SITE = {
     { label: "Medium", url: "https://medium.com/@yuridzn" },
     { label: "Instagram", url: "https://instagram.com/saturdayyuri" }
   ],
-  freelance: []
+  freelanceTitle: "Freelance, data entry",
+  freelance: [
+    { label: "Fiverr", url: "https://www.fiverr.com/s/qbjgAG9" },
+    { label: "Fastwork", url: "https://fastwork.id/user/yuridazn" },
+    { label: "Freelancer", url: "https://www.freelancer.com/u/yuridazani" }
+  ]
 };
 (function(){
   var S=window.SITE||{};
@@ -27,7 +32,7 @@ window.SITE = {
   function go(){
     document.querySelectorAll('ul[data-socials]').forEach(function(u){if(S.socials&&S.socials.length)fill(u,S.socials);});
     var f=(S.freelance||[]).filter(function(x){return x&&/^https:\/\//.test(x.url||'');});
-    if(f.length)document.querySelectorAll('[data-freelance]').forEach(function(b){fill(b.querySelector('ul'),f);b.hidden=false;});
+    if(f.length)document.querySelectorAll('[data-freelance]').forEach(function(b){fill(b.querySelector('ul'),f);if(S.freelanceTitle)b.querySelector('h3').textContent=S.freelanceTitle;b.hidden=false;});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
