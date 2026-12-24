@@ -10,17 +10,17 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Showcase | Yurida Zani"><meta property="og:description" content="Work files you can open right on the page, updated as I learn."><meta property="og:url" content="https://yurida-zani.vercel.app/showcase.html"><meta property="og:image" content="https://yurida-zani.vercel.app/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E2D5F1'/%3E%3Ctext x='32' y='46' font-family='Georgia' font-weight='700' font-size='38' text-anchor='middle' fill='%231B0F22'%3EYZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=DM+Serif+Display:ital@0;1&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap"><div class="bar"><a href="index.html">Yurida Zani</a>
-<nav aria-label="Main navigation"><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="showcase.html">Showcase</a><a href="writing.html">Writing</a><a href="index.html#contact">Contact</a></nav></div></div>
+<nav aria-label="Main navigation"><a href="showcase.html">Showcase</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></div></div>
 <main>
 <header class="hero"><div class="wrap">
   <a class="back" href="index.html">Back to home</a>
   <h1 class="d-title">Showcase</h1>
-  <p class="d-sum">Files you can open right here, like the Excel workbook where I practice formulas. They are view-only, and I keep adding to them as I learn.</p>
+  <p class="d-sum">Excel, Google Sheets, and more. Files you can open right here. They are view-only, and I keep adding to them as I learn.</p>
   <div class="hero-stk"><span class="stk burst" style="--r:8deg">Still learning</span></div>
 </div></header>
 <div class="wrap"><div class="sc-list" id="items"></div></div>
@@ -37,7 +37,7 @@
         <li><a href="https://instagram.com/saturdayyuri">Instagram</a></li>
       </ul></div>
       <div><h3>Based in</h3><p>Pandaan, East Java, Indonesia</p></div>
-      <div><p>&copy; 2026 Yurida Zani. All Rights Reserved.</p><p><a href="fun.html">Off duty</a></p><p><a href="learning.html">Learning log</a></p></div>
+      <div><p>&copy; <span data-year>2026</span> Yurida Zani. All Rights Reserved.</p><p><a href="writing.html">Writing</a></p><p><a href="fun.html">Off duty</a></p><p><a href="learning.html">Learning log</a></p></div>
     </footer>
   </div>
 </section>
@@ -53,6 +53,9 @@
     var c=el('article','sc'),tg=el('span','stk round',LAB[it.kind]||'File');tg.style.setProperty('--r',i%2?'6deg':'-7deg');c.appendChild(tg);
     c.appendChild(el('h2','',it.title||''));
     if(it.note)c.appendChild(el('p','',it.note));
+    var KT={excel:['excel'],sheet:['google-sheets'],word:['word'],powerpoint:['powerpoint'],pdf:[],image:[],link:[]},tl=el('ul','tools');
+    (it.tools||KT[it.kind]||[]).forEach(function(k){var li=el('li','tool');li.setAttribute('data-logo',k);li.appendChild(el('span','t',k));tl.appendChild(li);});
+    if(tl.children.length)c.appendChild(tl);
     if(it.updated)c.appendChild(el('p','meta2','Updated: '+it.updated));
     if(it.topics&&it.topics.length){var ul=el('ul','chips');it.topics.forEach(function(t){ul.appendChild(el('li','',t));});c.appendChild(ul);}
     var acts=el('div','acts'),src=it.embed||it.file,fine=null;
