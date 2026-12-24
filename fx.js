@@ -5,7 +5,7 @@
   },{threshold:.1}):null;
   if(io)document.documentElement.classList.add('js');
   function mark(){
-    document.querySelectorAll('.skills .main>div,.exp article,.arch li,.creds .grid>div,.case,.wrow,.blk,.dl-aside .card').forEach(function(n,i){
+    document.querySelectorAll('.skills .main>div,.exp article,.arch li,.creds .grid>div,.case,.wrow,.blk,.dl-aside .card,.pcard,.sg,.sk-card').forEach(function(n,i){
       if(n.dataset.fx)return;n.dataset.fx='1';n.classList.add('rv');
       n.style.setProperty('--d',(i%4)*70+'ms');
       if(io)io.observe(n);else n.classList.add('in');
