@@ -59,7 +59,7 @@ window.LOGOS = {
     var li=document.createElement('li'),a=document.createElement('a'),k=String(x.label||'').toLowerCase();
     a.href=x.url;a.rel='noopener';a.className='fl';
     var s=src(k);
-    if(s){var b=document.createElement('span');b.className='fbadge';var im=new Image();im.alt='';im.src=s;im.onerror=function(){b.remove();};b.appendChild(im);a.appendChild(b);}
+    if(s){var b=document.createElement('span');b.className='fbadge';var im=new Image();im.alt='';im.src=s;im.onerror=function(){im.remove();b.textContent=(x.label||'?').charAt(0);};b.appendChild(im);a.appendChild(b);}else{var b2=document.createElement('span');b2.className='fbadge';b2.textContent=(x.label||'?').charAt(0);a.appendChild(b2);}
     var t=document.createElement('span');t.className='txt';t.textContent=x.label;a.appendChild(t);li.appendChild(a);return li;
   }
   function fill(ul,list){ul.textContent='';list.forEach(function(x){if(x&&/^https:\/\//.test(x.url||''))ul.appendChild(item(x));});}
