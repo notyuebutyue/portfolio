@@ -23,3 +23,11 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+(function(){
+  var mq=window.matchMedia('(max-width: 640px)');
+  function set(){document.querySelectorAll('details.acc').forEach(function(d,i){d.open=mq.matches?i===0:true;});}
+  document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('details.acc>summary');if(s&&!mq.matches)e.preventDefault();});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();
+  if(mq.addEventListener)mq.addEventListener('change',set);
+})();
