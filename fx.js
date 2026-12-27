@@ -31,3 +31,18 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();
   if(mq.addEventListener)mq.addEventListener('change',set);
 })();
+
+/* mobile menu button: a pill with a burger that turns into an X */
+(function(){
+  var bar=document.querySelector('.bar'),nav=bar&&bar.querySelector('nav');if(!nav||bar.querySelector('.menu-btn'))return;
+  nav.id=nav.id||'mnav';
+  var b=document.createElement('button');b.type='button';b.className='menu-btn';b.setAttribute('aria-controls',nav.id);b.setAttribute('aria-expanded','false');
+  b.innerHTML='<span class="mb-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-t">Menu</span>';
+  bar.insertBefore(b,nav);document.documentElement.classList.add('has-menu');
+  function set(o){bar.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.querySelector('.mb-t').textContent=o?'Close':'Menu';}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!bar.classList.contains('open'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('click',function(e){if(!bar.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  var mq=window.matchMedia('(min-width: 821px)');if(mq.addEventListener)mq.addEventListener('change',function(m){if(m.matches)set(false);});
+})();
